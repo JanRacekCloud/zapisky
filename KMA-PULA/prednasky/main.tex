@@ -1,0 +1,50 @@
+% main.tex - master file
+
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc} % Input encoding
+\usepackage[T1]{fontenc} % Output encoding
+\usepackage[czech]{babel} % Language
+\usepackage[a4paper,margin=2.5cm]{geometry} % Page size & margins
+
+\usepackage{amsmath, amssymb, amsthm, mathtools} % Math packages
+\usepackage{physics} % For \dv, \pdv, etc.
+\usepackage{enumitem} % For custom lists
+\usepackage{xcolor} % Colors
+\usepackage{hyperref} % Clickable links
+\usepackage{fancyhdr} % Headers/footers
+
+% --- Math environments ---
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem*{note}{Note}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Lineární algebra}
+\rhead{Přednáška \thesection}
+\rfoot{\thepage}
+
+% --- Title Info ---
+\title{Zápisky z lineární algebry}
+\author{Jan Ráček}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% --- Include individual lecture files ---
+\section{Úvod}
+\input{01/01.tex}
+
+% Add more as needed...
+
+\end{document}

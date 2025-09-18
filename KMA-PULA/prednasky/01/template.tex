@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+\subsection*{Gaussian Elimination Example}
+
+Solve the system:
+\[
+\begin{cases}
+2x + y - z = 8 \\
+-3x - y + 2z = -11 \\
+-2x + y + 2z = -3
+\end{cases}
+\]
+
+\[
+\left[
+\begin{array}{ccc|c}
+2 & 1 & -1 & 8 \\
+-3 & -1 & 2 & -11 \\
+-2 & 1 & 2 & -3
+\end{array}
+\right]
+\xrightarrow{\shortstack{Multiply row 1 by $\frac{1}{2}$ \\ for easier pivot}}
+\left[
+\begin{array}{ccc|c}
+1 & \frac{1}{2} & -\frac{1}{2} & 4 \\
+-3 & -1 & 2 & -11 \\
+-2 & 1 & 2 & -3
+\end{array}
+\right]
+\]
+
+\[
+\xrightarrow{\shortstack{Add 3 times row 1 to row 2 \\ Add 2 times row 1 to row 3}}
+\left[
+\begin{array}{ccc|c}
+1 & \frac{1}{2} & -\frac{1}{2} & 4 \\
+0 & \frac{1}{2} & \frac{1}{2} & 1 \\
+0 & 2 & 1 & 5
+\end{array}
+\right]
+\]
+
+\[
+\xrightarrow{\shortstack{Multiply row 2 by 2}}
+\left[
+\begin{array}{ccc|c}
+1 & \frac{1}{2} & -\frac{1}{2} & 4 \\
+0 & 1 & 1 & 2 \\
+0 & 2 & 1 & 5
+\end{array}
+\right]
+\]
+
+\[
+\xrightarrow{\shortstack{Subtract 2 times row 2 from row 3}}
+\left[
+\begin{array}{ccc|c}
+1 & \frac{1}{2} & -\frac{1}{2} & 4 \\
+0 & 1 & 1 & 2 \\
+0 & 0 & -1 & 1
+\end{array}
+\right]
+\]
+
+Back substitution:
+\[
+\begin{cases}
+-1 \cdot z = 1 \implies z = -1 \\
+y + z = 2 \implies y = 3 \\
+x + \frac{1}{2} y - \frac{1}{2} z = 4 \implies x + \frac{3}{2} + \frac{1}{2} = 4 \implies x = 2
+\end{cases}
+\]
+
+\[
+\boxed{(x,y,z) = (2, 3, -1)}
+\]
+
+\end{document}

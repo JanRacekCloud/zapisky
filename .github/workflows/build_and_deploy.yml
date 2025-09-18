@@ -1,0 +1,31 @@
+name: Sestav a nasad web
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Nainstaluj závislosti (TeX + Python)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra latexmk git python3 python3-pip
+          pip3 install --upgrade pip
+
+      - name: Spusť build skript (vytvoří PDF a web do docs/)
+        run: |
+          python3 scripts/build_site.py
+
+      - name: Nasazení na GitHub Pages (branch gh-pages)
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          keep_files: true
