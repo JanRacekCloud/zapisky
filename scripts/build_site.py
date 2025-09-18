@@ -115,10 +115,10 @@ def make_subject_page(predmet: str, pdf_rel_path: str, last_changed: str) -> str
   <main>
     <div class="container">
       <p class="meta">Poslední změna: {last_changed}</p>
-      <p><a class="button" href="/index.html">Zpět na seznam předmětů</a></p>
+      <p><a class="button" href="/zapisky/index.html">Zpět na seznam předmětů</a></p>
 
       <div class="viewer">
-        <iframe src="/{pdf_rel_path}" title="{safe_title} PDF" width="100%" height="100%"></iframe>
+        <iframe src="/zapisky/{pdf_rel_path}" title="{safe_title} PDF" width="100%" height="100%"></iframe>
       </div>
 
     </div>
