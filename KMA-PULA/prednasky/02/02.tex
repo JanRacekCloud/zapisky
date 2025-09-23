@@ -1,0 +1,334 @@
+\section{Matematická indukce a kombinatorika}
+
+\subsection{Princip matematické indukce}
+
+\begin{definition}[Přirozená čísla]
+Množina přirozených čísel $\mathbb{N}$ obsahuje číslo 1 a pro každé $n \in \mathbb{N}$ také obsahuje $n+1$. Formálně:
+\begin{itemize}
+\item $1 \in \mathbb{N}$
+\item Pokud $n \in \mathbb{N}$, pak $n+1 \in \mathbb{N}$
+\end{itemize}
+\end{definition}
+
+\begin{remark}
+Představte si to jako rekurzivní funkci v programování: máme základní případ (1) a rekurzivní krok (přidání 1).
+\end{remark}
+
+\begin{theorem}[Princip matematické indukce]
+Pokud množina $M \subseteq \mathbb{N}$ splňuje:
+\begin{enumerate}
+\item $1 \in M$ (základní krok)
+\item Pokud $n \in M$, pak $n+1 \in M$ (indukční krok)
+\end{enumerate}
+Pak $M = \mathbb{N}$.
+\end{theorem}
+
+\begin{remark}[Programátorská analogie]
+Matematická indukce je jako dokazování, že funkce pracuje správně pro všechny vstupy:
+\begin{verbatim}
+// Základní případ: funguje pro n=1
+if (n == 1) return true;
+
+// Indukční krok: pokud funguje pro n, funguje i pro n+1
+if (funguje(n)) then funguje(n+1) musí také platit
+\end{verbatim}
+\end{remark}
+
+\begin{example}[Důkaz pomocí matematické indukce]
+\textbf{Tvrzení:} Každou matici lze převést na horní stupňovitý tvar pomocí Gaussových operací.
+
+\begin{definition}[Horní stupňovitý tvar]
+Matice je v horním stupňovitém tvaru pokud:
+\begin{itemize}
+\item Každý nenulový řádek má před prvním nenulovým prvkem více nul než předchozí řádek
+\item Nulové řádky jsou na konci
+\end{itemize}
+
+\begin{center}
+\textbf{Příklad horního stupňovitého tvaru:}
+\[
+\begin{pmatrix}
+1 & 2 & 3 & 4 \\
+0 & 5 & 6 & 7 \\
+0 & 0 & 8 & 9 \\
+0 & 0 & 0 & 0
+\end{pmatrix}
+\]
+\end{center}
+\end{definition}
+
+\begin{proof}[Důkaz matematickou indukcí]
+\textbf{Základní případ ($n=1$):} Jednořádková matice je vždy v horním stupňovitém tvaru.
+
+\textbf{Indukční krok:} Předpokládejme, že každá matice s $n$ řádky se dá převést na horní stupňovitý tvar. Uvažujme matici s $n+1$ řádky:
+
+\begin{enumerate}
+\item Najdeme první sloupec s nenulovým prvkem (pivot)
+\item Vyměníme řádek s pivotem s prvním řádkem
+\item Vynulujeme sloupec pod pivotem pomocí řádkových operací
+\end{enumerate}
+
+\begin{center}
+\textbf{Transformace matice:}
+\[
+\begin{pmatrix}
+0 & 0 & c \\
+a & b & d \\
+e & f & g
+\end{pmatrix}
+\xrightarrow{\text{vyměň řádky}}
+\begin{pmatrix}
+a & b & d \\
+0 & 0 & c \\
+e & f & g
+\end{pmatrix}
+\xrightarrow{\text{vynuluj pod pivotem}}
+\begin{pmatrix}
+a & b & d \\
+0 & 0 & c \\
+0 & f' & g'
+\end{pmatrix}
+\]
+
+\vspace{0.3cm}
+\begin{tikzpicture}
+\draw[dashed] (-2,0) rectangle (4,-1);
+\node at (1,-0.5) {Podmatice $n \times m$};
+\node at (1,0.3) {Aplikujeme IP};
+\end{tikzpicture}
+\end{center}
+
+Na zbylou $n \times m$ podmatici aplikujeme indukční předpoklad.
+\end{proof}
+\end{example}
+
+\subsection{Základní kombinatorické principy}
+
+\begin{definition}[Ekvidominantní množiny]
+Množiny $A$ a $B$ jsou ekvivalentní pokud existuje bijekce (vzájemně jednoznačné zobrazení) $f: A \to B$.
+\end{definition}
+
+\begin{remark}
+Bijekce = každý prvek z A se zobrazí na jiný prvek v B a naopak. Jako hash funkce bez kolizí.
+\end{remark}
+
+\begin{theorem}[Základní kombinatorické principy]
+\begin{enumerate}
+\item \textbf{Pravidlo součtu:} Pokud $A \cap B = \emptyset$, pak $|A \cup B| = |A| + |B|$
+\item \textbf{Pravidlo součinu:} $|A \times B| = |A| \cdot |B|$
+\item \textbf{Dirichletův princip:} Pokud $n$ prvků rozdělíme do $k$ množin, pak některá množina obsahuje alespoň $\lceil \frac{n}{k} \rceil$ prvků.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Dirichletův princip - holubníkový princip]
+Máme 10 holubů a 9 holubníků. Některý holubník musí obsahovat alespoň 2 holuby.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+% Holubníky - uspořádané do řady s mezerami
+\foreach \i in {0,...,8} {
+    \draw[thick] (\i*1.2,0) rectangle (\i*1.2+0.8,0.6);
+    \node at (\i*1.2+0.4,0.3) {\pgfmathparse{int(\i+1)}\pgfmathresult};
+}
+
+% Holubi - rozloženi tak, aby se nepřekrývali
+\foreach \i in {0,1,2,3} {
+    \draw[fill=blue] (\i*1.2+0.3,0.9) circle (0.08);
+}
+\foreach \i in {5,6,7,8} {
+    \draw[fill=blue] (\i*1.2+0.3,0.9) circle (0.08);
+}
+% V holubníku 5 jsou 2 holubi (index 4)
+\draw[fill=blue] (4*1.2+0.2,0.9) circle (0.08);
+\draw[fill=blue] (4*1.2+0.4,0.9) circle (0.08);
+
+\node[red] at (4*1.2+0.3,2) {2 holubi!};
+\draw[red, thick, ->] (4*1.2+0.3,1.8) -- (4*1.2+0.3,1.0);
+
+\node[below] at (4.8,-0.5) {10 holubů, 9 holubníků $\Rightarrow$ některý má $\geq 2$ holuby};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsection{Princip inkluze a exkluze}
+
+\begin{theorem}[Princip inkluze a exkluze pro 2 množiny]
+$|A \cup B| = |A| + |B| - |A \cap B|$
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+% Množina A
+\draw[thick, fill=red!20] (0,0) circle (1.5);
+\node at (-0.8,0.8) {A};
+
+% Množina B
+\draw[thick, fill=blue!20] (2.5,0) circle (1.5);
+\node at (3,0.8) {B};
+
+% Průnik
+\begin{scope}
+\clip (0,0) circle (1.5);
+\fill[green!30] (2.5,0) circle (1.5);
+\end{scope}
+
+\node at (1.25,0) {$A \cap B$};
+
+% Popisky velikostí
+\node at (-0.5,-0.7) {$|A|$};
+\node at (3,-0.7) {$|B|$};
+\node at (1.25,-2) {$|A \cup B| = |A| + |B| - |A \cap B|$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[Princip inkluze a exkluze pro 3 množiny]
+$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+% Množina A
+\draw[thick, fill=red!20] (0,0) circle (1.9);
+\node at (-0.8,0.7) {A};
+
+% Množina B
+\draw[thick, fill=blue!20] (3,0) circle (1.9);
+\node at (3.5,0.7) {B};
+
+% Množina C
+\draw[thick, fill=green!20] (1.5,-2) circle (1.9);
+\node at (1.5,-3) {C};
+
+% A ∩ B
+\begin{scope}
+\clip (0,0) circle (1.9);
+\fill[purple!30] (3,0) circle (1.9);
+\end{scope}
+
+% A ∩ C
+\begin{scope}
+\clip (0,0) circle (1.9);
+\fill[orange!30] (1.5,-2) circle (1.9);
+\end{scope}
+
+% B ∩ C
+\begin{scope}
+\clip (3,0) circle (1.9);
+\fill[brown!30] (1.5,-2) circle (1.9);
+\end{scope}
+
+% A ∩ B ∩ C
+\begin{scope}
+\clip (0,0) circle (1.9);
+\clip (3,0) circle (1.9);
+\fill[yellow!50] (1.5,-2) circle (1.9);
+\end{scope}
+
+\node at (1.5,-0.5) {$A \cap B \cap C$};
+
+\node at (1.5,-4.5) {\footnotesize $|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Kombinatorické vzorce}
+
+\begin{definition}[Faktoriál]
+$n! = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot n$ s $0! = 1$
+\end{definition}
+
+\begin{remark}
+Faktoriál roste extrémně rychle - rychleji než exponenciála!
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+$n$ & 1 & 2 & 3 & 4 & 5 & 10 \\
+\hline
+$n!$ & 1 & 2 & 6 & 24 & 120 & 3,628,800 \\
+$2^n$ & 2 & 4 & 8 & 16 & 32 & 1,024
+\end{tabular}
+\end{center}
+\end{remark}
+
+\begin{definition}[Permutace bez opakování]
+Počet uspořádaných $n$-tic z $n$ různých prvků: $P(n) = n!$
+\end{definition}
+
+\begin{example}
+Kolik způsobů lze seřadit 3 lidi? $3! = 6$ způsobů.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Permutace} & \textbf{Pořadí} \\
+\hline
+1 & A, B, C \\
+2 & A, C, B \\
+3 & B, A, C \\
+4 & B, C, A \\
+5 & C, A, B \\
+6 & C, B, A \\
+\hline
+\end{tabular}
+\end{center}
+\end{example}
+
+\begin{definition}[Permutace s opakováním]
+Pokud máme $k_1$ prvků typu 1, $k_2$ prvků typu 2, ..., $k_m$ prvků typu $m$, pak:
+$$P(k_1, k_2, \ldots, k_m) = \frac{(k_1 + k_2 + \ldots + k_m)!}{k_1! \cdot k_2! \cdot \ldots \cdot k_m!}$$
+\end{definition}
+
+\begin{example}
+Kolik slov lze vytvořit z písmen "MAMA"? M=2, A=2, celkem 4 písmena:
+$$\frac{4!}{2! \cdot 2!} = \frac{24}{4} = 6$$
+\end{example}
+
+\begin{definition}[Variace]
+
+\begin{itemize}
+\item \textbf{Bez opakování:} $V(k,n) = \frac{n!}{(n-k)!}$ (uspořádané $k$-tice z $n$ prvků)
+\item \textbf{S opakováním:} $\overline{V}(k,n) = n^k$
+\end{itemize}
+
+\end{definition}
+
+
+\begin{remark}[Programátorská analogie]
+Variace s opakováním = počet $k$-ciferných čísel v číselné soustavě o základu $n$.
+\end{remark}
+
+\begin{example}[Počet podmnožin]
+Počet všech podmnožin $n$-prvkové množiny je $2^n$. Každou podmnožinu lze reprezentovat jako binární vektor délky $n$.
+
+\begin{center}
+\begin{tabular}{ccc|c}
+\hline
+Bit A & Bit B & Bit C & Podmnožina \\
+\hline
+0 & 0 & 0 & $\emptyset$ \\
+0 & 0 & 1 & $\{C\}$ \\
+0 & 1 & 0 & $\{B\}$ \\
+0 & 1 & 1 & $\{B, C\}$ \\
+1 & 0 & 0 & $\{A\}$ \\
+1 & 0 & 1 & $\{A, C\}$ \\
+1 & 1 & 0 & $\{A, B\}$ \\
+1 & 1 & 1 & $\{A, B, C\}$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{example}
+
+\subsection{Shrnující tabulka}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Kombinatorický koncept} & \textbf{Vzorec} & \textbf{Příklad} & \textbf{Programátorská analogie} \\
+\midrule
+Permutace bez opakování & $n!$ & Seřazení $n$ prvků & \texttt{array.sort()} \\
+Permutace s opakováním & $\frac{n!}{k_1!k_2!\ldots k_m!}$ & Anagrams & \texttt{string.permutations()} \\
+Variace bez opakování & $\frac{n!}{(n-k)!}$ & Výběr výboru s funkcemi & \texttt{combinations with order} \\
+Variace s opakováním & $n^k$ & PIN kódy & \texttt{nested loops} \\
+Kombinace & $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ & Loterie & \texttt{subset selection} \\
+\bottomrule
+\end{tabular}
+\end{center}

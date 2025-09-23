@@ -1,135 +1,261 @@
+\section{Zobrazení (funkce)}
 
-\maketitle
+\subsection{Základní definice}
+
+\begin{definition}[Zobrazení]
+\emph{Zobrazení} (neboli \emph{funkce}) z množiny $M$ do množiny $N$ je předpis $f: M \to N$, který každému prvku $m \in M$ přiřadí právě jeden prvek $n \in N$. Zapisujeme $n = f(m)$.
+\end{definition}
+
+\begin{remark}[Programátorská analogie]
+Zobrazení je jako funkce v programování:
+\begin{verbatim}
+function f(m: M): N {
+    return n; // právě jedna hodnota pro každý vstup
+}
+\end{verbatim}
+\end{remark}
+
+\begin{definition}[Vzor a obraz]
+Pro zobrazení $f: M \to N$ a prvek $m \in M$, $n \in N$:
+\begin{itemize}
+\item Prvek $m$ se nazývá \textbf{vzor} (angl. preimage)
+\item Prvek $n = f(m)$ se nazývá \textbf{obraz} (angl. image)
+\item Množina $f^{-1}(n) = \{ x \in M \mid f(x) = n \}$ se nazývá \textbf{vzor prvku} $n$
+\end{itemize}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+% Množina M
+\draw[thick, fill=blue!10] (0,0) ellipse (1.5 and 2);
+\node at (0,3) {M (definiční obor)};
+
+% Množina N
+\draw[thick, fill=green!10] (4,0) ellipse (1.5 and 2);
+\node at (4,3) {N (obor hodnot)};
+
+% Prvky v M
+\node[circle, fill=blue, label=left:{$m_1$}] (m1) at (0,1) {};
+\node[circle, fill=blue, label=left:{$m_2$}] (m2) at (0,0) {};
+\node[circle, fill=blue, label=left:{$m_3$}] (m3) at (0,-1) {};
+
+% Prvky v N
+\node[circle, fill=green, label=right:{$n_1$}] (n1) at (4,1.5) {};
+\node[circle, fill=green, label=right:{$n_2$}] (n2) at (4,0) {};
+\node[circle, fill=green, label=right:{$n_3$}] (n3) at (4,-1.5) {};
+
+% Šipky zobrazení
+\draw[->, thick, red] (m1) -- (n1);
+\draw[->, thick, red] (m2) -- (n2);
+\draw[->, thick, red] (m3) -- (n2);
+
+\node[red] at (2,2.3) {$f: M \to N$};
+\node at (2,-2.8) {$f(m_1) = n_1$, $f(m_2) = n_2$, $f(m_3) = n_2$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Důležité pojmy}
+
+\begin{definition}[Definiční obor a obor hodnot]
+\begin{itemize}
+\item \textbf{Definiční obor} $D(f) \subseteq M$: množina všech $m \in M$, pro které je $f(m)$ definováno
+\item \textbf{Obor hodnot} $W(f) \subseteq N$: množina všech $n \in N$, pro které existuje $m \in M$ s $f(m) = n$
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Prosté zobrazení (injektivní)]
+Zobrazení $f: M \to N$ je \textbf{prosté}, pokud:
+$$m_1 \neq m_2 \implies f(m_1) \neq f(m_2)$$
+\end{definition}
+
+\begin{definition}[Na zobrazení (surjektivní)]
+Zobrazení $f: M \to N$ je \textbf{na}, pokud $W(f) = N$.
+\end{definition}
+
+\begin{definition}[Bijektivní zobrazení]
+Zobrazení je \textbf{bijektivní}, pokud je zároveň prosté a na.
+\end{definition}
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{Typ zobrazení} & \textbf{Matematická podmínka} & \textbf{Programátorská analogie} \\
+\midrule
+Prosté & Žádné dva vstupy nemají stejný výstup & Hash funkce bez kolizí \\
+Na & Každý prvek v N má vzor & Funkce pokrývající celý cílový typ \\
+Bijektivní & Obě podmínky zároveň & Perfect hash function \\
+\end{tabular}
+\end{center}
+
+\subsection{Inverzní zobrazení}
+
+\begin{theorem}[Inverzní zobrazení]
+Pro bijektivní zobrazení $f: M \to N$ existuje \textbf{inverzní zobrazení} $f^{-1}: N \to M$ takové, že:
+\begin{itemize}
+\item $f^{-1}(f(m)) = m$ pro všechna $m \in M$
+\item $f(f^{-1}(n)) = n$ pro všechna $n \in N$
+\end{itemize}
+\end{theorem}
+
+\begin{example}[Inverzní funkce]
+\begin{itemize}
+\item $f(x) = 2x$, $f^{-1}(x) = x/2$
+\item $f(x) = x^3$, $f^{-1}(x) = \sqrt[3]{x}$
+\item $f(x) = e^x$, $f^{-1}(x) = \ln x$
+\end{itemize}
+\end{example}
+
+\begin{remark}[Programátorská analogie]
+Inverzní zobrazení je jako dešifrovací funkce:
+\begin{verbatim}
+function encrypt(data: string): string { ... }
+function decrypt(encrypted: string): string { ... }
+
+decrypt(encrypt(data)) == data  // vždy platí
+\end{verbatim}
+\end{remark}
+
+\subsection{Složení zobrazení}
+
+\begin{definition}[Složené zobrazení]
+Pro zobrazení $f: M \to N$ a $g: N \to P$ definujeme \textbf{složené zobrazení} $g \circ f: M \to P$ předpisem:
+$$(g \circ f)(m) = g(f(m))$$
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+% Množiny
+\draw[thick, fill=blue!10] (0,0) ellipse (1 and 1.5);
+\draw[thick, fill=green!10] (3,0) ellipse (1 and 1.5);
+\draw[thick, fill=red!10] (6,0) ellipse (1 and 1.5);
+
+\node at (0,2) {M};
+\node at (3,2) {N};
+\node at (6,2) {P};
+
+% Prvky
+\node[circle, fill=blue] (m) at (0,0) {};
+\node[circle, fill=green] (n) at (3,0) {};
+\node[circle, fill=red] (p) at (6,0) {};
+
+% Šipky
+\draw[->, thick, blue] (m) to[bend left] node[above] {$f$} (n);
+\draw[->, thick, green] (n) to[bend left] node[above] {$g$} (p);
+\draw[->, thick, red, dashed] (m) to[bend right] node[below] {$g \circ f$} (p);
+
+\node at (3,-3) {$(g \circ f)(m) = g(f(m))$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[Identita]
+\textbf{Identita na množině} $M$ je zobrazení $\mathrm{id}_M: M \to M$ definované předpisem:
+$$\mathrm{id}_M(m) = m \quad \text{pro všechna } m \in M$$
+\end{definition}
+
+\begin{theorem}[Vlastnosti identity]
+Pro libovolné zobrazení $f: M \to N$ platí:
+\begin{itemize}
+\item $f \circ \mathrm{id}_M = f$
+\item $\mathrm{id}_N \circ f = f$
+\end{itemize}
+\end{theorem}
+
+\subsection{Příklady zobrazení na číselných množinách}
+
+\begin{example}[Aritmetické operace jako zobrazení]
+\begin{itemize}
+\item \textbf{Sčítání:} $f: \mathbb{R} \times \mathbb{R} \to \mathbb{R}$, $f(x,y) = x + y$
+\item \textbf{Násobení:} $g: \mathbb{R} \times \mathbb{R} \to \mathbb{R}$, $g(x,y) = x \cdot y$
+\end{itemize}
+\end{example}
+
+\begin{example}[Řešení rovnic]
+Pro pevné $b, c \in \mathbb{R}$:
+\begin{itemize}
+\item Rovnice $x + b = c$ má řešení $x = c - b$ (vždy existuje)
+\item Rovnice $x \cdot b = c$ má řešení $x = c/b$ (existuje právě když $b \neq 0$)
+\end{itemize}
+\end{example}
+
+\begin{remark}[Programátorská analogie]
+Řešení rovnic je jako hledání inverzní operace:
+\begin{verbatim}
+// Sčítání a jeho inverze
+function add(a: number, b: number): number { return a + b; }
+function subtract(c: number, b: number): number { return c - b; }
+
+// Násobení a jeho inverze (s podmínkou)
+function multiply(a: number, b: number): number { return a * b; }
+function divide(c: number, b: number): number | null { 
+    return b !== 0 ? c / b : null; 
+}
+\end{verbatim}
+\end{remark}
+
+\subsection{Zbytkové třídy modulo m}
+
+\begin{definition}[Zbytková třída]
+Pro pevné $m \in \mathbb{N}$ definujeme na $\mathbb{Z}$ relaci ekvivalence:
+$$a \equiv b \pmod{m} \iff m \mid (a - b)$$
+
+\textbf{Zbytková třída} čísla $a$ je množina:
+$$[a]_m = \{ b \in \mathbb{Z} \mid b \equiv a \pmod{m} \}$$
+\end{definition}
+
+\begin{definition}[Množina zbytků]
+$$\mathbb{Z}_m = \{0, 1, 2, \ldots, m-1\}$$
+Každé celé číslo je kongruentní s právě jedním prvkem $\mathbb{Z}_m$.
+\end{definition}
+
+\begin{example}[Aritmetika modulo 7]
+\begin{align*}
+3 + 5 &= 8 \equiv 1 \pmod{7} \\
+3 \cdot 5 &= 15 \equiv 1 \pmod{7} \\
+2^{-1} &= 4 \quad \text{(protože } 2 \cdot 4 = 8 \equiv 1 \pmod{7})
+\end{align*}
+\end{example}
+
+\begin{theorem}[Tělesa modulo prvočíslo]
+Je-li $p$ prvočíslo, pak $\mathbb{Z}_p$ tvoří těleso. To znamená:
+\begin{itemize}
+\item Každá rovnice $ax \equiv b \pmod{p}$ má pro $a \not\equiv 0$ právě jedno řešení
+\item Každý nenulový prvek má inverzní prvek vzhledem k násobení
+\end{itemize}
+\end{theorem}
+
+\begin{remark}[Programátorská analogie]
+Aritmetika modulo je jako práce s cyklickými datovými typy:
+\begin{verbatim}
+// Hodiny: aritmetika modulo 12
+function addHours(current: number, hours: number): number {
+    return (current + hours) % 12;
+}
+
+// Hash tabulky: aritmetika modulo velikosti tabulky
+function hash(key: string, tableSize: number): number {
+    return computeHash(key) % tableSize;
+}
+\end{verbatim}
+\end{remark}
+
+\subsection{Shrnutí}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Koncept} & \textbf{Matematický zápis} & \textbf{Vlastnosti} \\
+\midrule
+Zobrazení & $f: M \to N$ & Přiřazuje každému $m \in M$ právě jedno $n \in N$ \\
+Prosté & $m_1 \neq m_2 \Rightarrow f(m_1) \neq f(m_2)$ & Žádné kolize \\
+Na & $W(f) = N$ & Pokrývá celý cílový obor \\
+Bijektivní & Prosté + na & Existuje inverze \\
+Složení & $(g \circ f)(m) = g(f(m))$ & Asociativní \\
+Identita & $\mathrm{id}_M(m) = m$ & Neutrální prvek pro skládání \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section*{Literatura}
 \begin{itemize}
-    \item Petr Olšák: \emph{Úvod do algebry, zejména lineární}, ISBN 978-80-01-03775-1.
-    \item J. Koucký: \emph{Kombinatorické metody I}.
-\end{itemize}
-
-\bigskip
-
-\section{Zobrazení (funkce) --- základní definice}
-Nechť \(M\) a \(N\) jsou množiny. \emph{Zobrazení} (neboli \emph{funkce}) z množiny \(M\) do množiny \(N\) je pravidlo
-\[
-f: M \to N,
-\]
-které každému prvku \(m\in M\) přiřazuje právě jeden prvek \(n\in N\). Zapisujeme \(n=f(m)\).
-
-Zobrazení si lze představit jako „stroj“ nebo postup, který na vstupu (prvek z \(M\)) provede předpis a na výstupu vrátí jeden prvek z \(N\). Důležité je, že pro každý vstup je určen právě jeden výstup — to rozlišuje funkci od obecného vztahu, kde by jeden vstup mohl mít více obrazů nebo naopak žádný. Tato představa pomáhá chápat, proč požadujeme jednoznačnost hodnoty \(f(m)\) pro každý \(m\in D(f)\).
-
-\subsection*{Vzorem a obraz}
-\begin{itemize}
-    \item Prvek \(m\in M\) se nazývá \textbf{vzorem} (angl. \emph{preimage}) prvku \(n\).
-    \item Prvek \(n=f(m)\in N\) se nazývá \textbf{obraz} (angl. \emph{image}) prvku \(m\).
-\end{itemize}
-
-\subsection*{Značení}
-Zobrazení zapisujeme \(f: M\to N\). Pro \(m\in M\) je \(f(m)\in N\) obrazem prvku \(m\). Při práci se zobrazeními je vhodné si v údajném zápisu vždy zkontrolovat, která množina je definována jako definiční obor (kde je funkce skutečně definována) a která je kodoména (kam hodnoty patří).
-
-\section{Definiční obor, kodoména, obor hodnot}
-\begin{itemize}
-    \item \textbf{Definiční obor} (domain) zobrazení \(f\) je množina \(D(f)\subseteq M\) všech prvků \(m\in M\), pro které je \(f(m)\) definováno. Pokud se v zápisu uvádí \(f:M\to N\) a je míněno, že funkce je definována na celé \(M\), pak \(D(f)=M\).
-    \item \textbf{Kodoména} (cílový obor) je množina \(N\) v zápisu \(f:M\to N\) — to je „kam“ se hodnoty mají pohybovat.
-    \item \textbf{Obor hodnot} (obrazy, image) značíme \(\operatorname{Im}(f)\) nebo \(f(M)\) a je to množina všech skutečných obrazů:
-    \[
-        \operatorname{Im}(f)=f(M)=\{\,n\in N \mid \exists m\in M:\ f(m)=n\,\}.
-    \]
-    Pozor: obecně \(\operatorname{Im}(f)\subseteq N\), nemusí platit \(\operatorname{Im}(f)=N\).
-\end{itemize}
-
-Definiční obor a kodoména jsou součástí zadání funkce a ovlivňují vlastnosti, které lze o funkci říci (např. surjektivitu). Když se řekne „funkce \(f\colon M\to N\)“, je implicitně určeno, že možnými hodnotami jsou prvky \(N\), ale to neznamená, že každé \(n\in N\) je skutečně dosaženo — to kontroluje obraz \(\operatorname{Im}(f)\). Proto je v praxi důležité rozlišovat tyto dvě množiny, například při dokazování, zda je funkce surjektivní.
-
-\section{Cíl: řešení rovnice \(f(x)=n\)}
-Pro dané \(n\in N\) chceme najít všechny \(x\in M\), které splňují \(f(x)=n\). Množina všech takových \(x\) se nazývá \emph{předobraz} (vzory) prvku \(n\):
-\[
-f^{-1}(n)=\{\,x\in M\mid f(x)=n\,\}.
-\]
-
-Předobraz může být prázdný (pokud žádné \(x\) nemapuje na \(n\)), jednoelementový (pokud je právě jeden vzor) nebo může obsahovat více prvků. V závislosti na tom, jaká je struktura funkce (např. injektivita), se mění očekávání o velikosti předobrazů.
-
-\paragraph{Poznámka k notaci \(f^{-1}\):} Zápis \(f^{-1}(A)\) pro množinu \(A\subseteq N\) znamená předobraz množiny:
-\[
-f^{-1}(A)=\{x\in M\mid f(x)\in A\}.
-\]
-Zápis \(f^{-1}\) jako symbol pro inverzní funkci je platný pouze tehdy, pokud \(f\) má inverzi (tj. je bijektivní). Kontext rozlišuje, zda jde o předobraz množiny/prvku nebo o inverzní zobrazení.
-
-\section{Injektivita, surjektivita, bijektivita}
-\begin{description}[leftmargin=3.5cm]
-    \item[Injektivní (prosté)] \(f\) je injektivní, pokud platí
-    \[
-        \forall m_1,m_2\in M:\ m_1\neq m_2 \Rightarrow f(m_1)\neq f(m_2),
-    \]
-    ekvivalentně \(f(m_1)=f(m_2)\Rightarrow m_1=m_2\).
-    \item[Surjektivní (na)] \(f\) je surjektivní, pokud \(\operatorname{Im}(f)=N\). Každý prvek kodomény má alespoň jeden vzor v \(M\).
-    \item[Bijektivní] \(f\) je bijekce právě tehdy, když je současně injektivní i surjektivní. Pak existuje jediné zobrazení \(f^{-1}:N\to M\) takové, že pro všechna \(m\in M\) a \(n\in N\) platí
-    \[
-        f^{-1}(f(m))=m,\qquad f(f^{-1}(n))=n.
-    \]
-\end{description}
-
-Injektivitu si lze vysvětlit tak, že funkce „nereduplikuje“ žádné dva různé vstupy do stejného výstupu — to je užitečné, pokud chceme hodnoty „vrátit zpět“ jednoznačně. Surjektivita zajišťuje, že kodoména je „plně pokryta“ obrazy funkce; to je důležité například při definici inverzní funkce na celé kodoméně. Bijektivita kombinuje obě vlastnosti a zaručuje přítomnost jednoznačného převodu tam i zpět.
-
-\section{Složení zobrazení}
-Nechť \(f\colon M\to N\) a \(g\colon N\to P\). Složené zobrazení \(g\circ f\colon M\to P\) definujeme předpisem
-\[
-(g\circ f)(m)=g(f(m)),
-\]
-platí pro ta \(m\in D(f)\), pro něž je \(f(m)\in D(g)\). Složení je asociativní:
-\[
-h\circ(g\circ f)=(h\circ g)\circ f,
-\]
-a identita funguje jako neutrální prvek při složení:
-\[
-f\circ\mathrm{id}_M=f,\qquad \mathrm{id}_N\circ f=f.
-\]
-
-Složení zobrazení lze chápat jako postupné aplikace předepsaných „strojů“: nejdříve použijeme \(f\), získáme mezivýsledek v \(N\), a tento mezivýsledek pak zpracujeme funkcí \(g\). Pokud jsou obě funkce bijekce, je jejich složení bijekcí a inverze složení je složení inverzí v opačném pořadí: \((g\circ f)^{-1}=f^{-1}\circ g^{-1}\).
-
-\section{Identita}
-Identita na množině \(M\) je zobrazení \(\mathrm{id}_M\colon M\to M\) definované vztahem \(\mathrm{id}_M(m)=m\) pro všechna \(m\in M\). Identita je důležitá jako neutrální prvek vůči složení a slouží často v důkazech k vyjádření, že se nic „nezměnilo“.
-
-\section{Příklady}
-\subsection*{Zobrazení na číselných množinách}
-\begin{itemize}
-    \item Sčítání: \(+\colon \mathbb{R}\times\mathbb{R}\to\mathbb{R}\), \((n_1,n_2)\mapsto n_1+n_2\).
-    \item Násobení: \(\cdot\colon \mathbb{R}\times\mathbb{R}\to\mathbb{R}\), \((n_1,n_2)\mapsto n_1\cdot n_2\).
-\end{itemize}
-Řešení rovnice \(n_1+n_2=n_3\) pro pevné \(n_2,n_3\) je v \(\mathbb{R}\) jednoznačné: \(n_1=n_3-n_2\). Rovnice \(n_1\cdot n_2=n_3\) pro pevné \(n_2\neq 0\) má v \(\mathbb{R}\) jednoznačné řešení \(n_1=n_3/n_2\). Pokud \(n_2=0\), situace závisí na hodnotě \(n_3\) (buď žádné nebo nekonečně mnoho řešení).
-
-\subsection*{Zbytkové třídy modulo \(m\)}
-Definujeme \(\mathbb{Z}_m=\{0,1,\dots,m-1\}\) s operacemi modulo \(m\). Každé celé číslo \(a\) lze zapsat ve tvaru
-\[
-a=b\cdot m+z,
-\]
-kde \(b\in\mathbb{Z}\) a \(z\in\{0,1,\dots,m-1\}\) je zbytek po dělení \(a\) číslem \(m\). Množina všech zbytků značíme právě \(\mathbb{Z}_m\).
-
-\paragraph{Příklad v \(\mathbb{Z}_7\):}
-\[
-3+5=8\equiv 1\pmod{7},\qquad 3\cdot 5=15\equiv 1\pmod{7}.
-\]
-Rovnice \(5x\equiv 3\pmod{7}\) má řešení, protože v \(\mathbb{Z}_7\) (7 je prvočíslo) má každé nenulové \(a\) multiplikativní inverzi. Konkrétně \(5^{-1}\equiv 3\pmod{7}\), takže
-\[
-x\equiv 5^{-1}\cdot 3 \equiv 3\cdot 3 \equiv 9\equiv 2\pmod{7}.
-\]
-Rovnice \(3x\equiv 2\pmod{7}\) také má řešení a je právě jedno řešení mod 7.
-
-\paragraph{Obecné kritérium:} Rovnice \(a x\equiv b\pmod m\) má řešení právě tehdy, když \(\gcd(a,m)\) dělí \(b\). Pokud \(\gcd(a,m)=1\), existuje jediné řešení v \(\mathbb{Z}_m\). Pokud \(m\) je prvočíslo, \(\mathbb{Z}_m\) tvoří těleso: každé nenulové \(a\) má inverzi.
-
-\section{Upozornění na běžné chyby a záměny notací}
-\begin{itemize}
-    \item Kodoména \(N\) není totéž co obraz \(\operatorname{Im}(f)\). Kodoména říká, kam hodnoty "patří" podle zadání, obraz říká, kam hodnoty skutečně směřují.
-    \item Zápis \(f^{-1}\) může znamenat předobraz množiny/prvku i inverzní funkci; kontext rozhoduje.
-    \item Při řešení rovnic typu \(ax=b\) vždy zkontrolujte, zda má \(a\) inverzi (v reálných číslech jde o netriviální dělitelnost; v modulární aritmetice hraje roli \(\gcd\)).
-\end{itemize}
-
-\section*{Stručné shrnutí}
-\begin{itemize}
-    \item Zobrazení: \(f:M\to N\).
-    \item Definiční obor: \(D(f)\), kodoména: \(N\), obraz: \(\operatorname{Im}(f)=f(M)\).
-    \item Předobraz množiny \(A\subseteq N\): \(f^{-1}(A)=\{x\in M\mid f(x)\in A\}\).
-    \item Injektivita: různé vstupy $\to$ různé výstupy.
-    \item Surjektivita: každý prvek kodomény má vzor.
-    \item Bijektivita: obě vlastnosti — existuje inverzní zobrazení.
-    \item Složení: \((g\circ f)(x)=g(f(x))\). Identita: \(\mathrm{id}_M(x)=x\).
+\item Petr Olšák: \textit{Úvod do algebry, zejména lineární}, ISBN 978-80-01-03775-1
+\item Koucký: \textit{Kombinatorické metody I}
 \end{itemize}

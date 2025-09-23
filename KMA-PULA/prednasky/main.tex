@@ -10,18 +10,21 @@
 \usepackage{physics} % For \dv, \pdv, etc.
 \usepackage{enumitem} % For custom lists
 \usepackage{xcolor} % Colors
-\usepackage{hyperref} % Clickable links
 \usepackage{fancyhdr} % Headers/footers
+\usepackage{tikz} % For drawings
+\usetikzlibrary{patterns, shapes.geometric, positioning} % TikZ libraries
+\usepackage{graphicx} % For images
+\usepackage{booktabs} % For better tables
 
 % --- Math environments ---
-\newtheorem{definition}{Definition}[section]
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{example}{Example}[section]
-\newtheorem{remark}{Remark}[section]
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{corollary}{Corollary}[section]
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem*{note}{Note}
+\newtheorem*{definition}{Definice}
+\newtheorem*{theorem}{Věta}
+\newtheorem*{example}{Příklad}
+\newtheorem*{remark}{Poznámka}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{corollary}{Důsledek}
+\newtheorem*{proposition}{Tvrzení}
+\newtheorem*{note}{Pozn}
 
 % --- Header/Footer ---
 \pagestyle{fancy}
@@ -31,19 +34,32 @@
 \rfoot{\thepage}
 
 % --- Title Info ---
-\title{Zápisky z lineární algebry}
+\title{Zápisky z lineární algebry - Ultimátní průvodce}
 \author{Jan Ráček}
 \date{\today}
+
+% Načíst hyperref až po všech ostatních balíčcích
+\usepackage{hyperref} % Clickable links
 
 \begin{document}
 
 \maketitle
+
+\begin{abstract}
+Tento dokument obsahuje přehledné a srozumitelné vysvětlení lineární algebry pro programátory. Všechny koncepty jsou vysvětleny pomocí přirovnání a vizualizací. Každá matematická operace je doplněna o její "programátorský význam".
+\end{abstract}
+
 \tableofcontents
 \newpage
 
 % --- Include individual lecture files ---
-\section{Úvod}
+\section*{Přednáška 1 - Úvod do matic}
 \input{01/01.tex}
+
+\newpage
+
+\section*{Přednáška 2 - Matematická indukce a kombinatorika}
+\input{02/02.tex}
 
 % Add more as needed...
 
